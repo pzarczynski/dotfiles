@@ -1,0 +1,11 @@
+alias ls='ls --color=auto'
+alias la='ls -a'
+alias lla='ls -lha'
+
+alias vim='nvim'
+alias sg='ast-grep'
+
+alias code='codium'
+alias codetex='codium --profile=TeX'
+
+alias dotfiles='git --git-dir="$HOME/.dotfiles" --work-tree="$HOME"'
