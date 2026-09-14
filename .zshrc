@@ -53,5 +53,4 @@ setopt promptsubst
 ### End of Zinit's installer chunk
 
 . "$HOME/.aliases"
-. "$HOME/.local/bin/env"
 
