@@ -9,3 +9,4 @@ alias code='codium'
 alias codetex='codium --profile=TeX'
 
 alias dotfiles='git --git-dir="$HOME/.dotfiles" --work-tree="$HOME"'
+alias mem='uvx ps_mem -p $(pgrep -d, -u $USER)'

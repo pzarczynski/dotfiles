@@ -54,3 +54,4 @@ setopt promptsubst
 
 . "$HOME/.aliases"
 
+### End of Zinit's installer chunk
