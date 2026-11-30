@@ -5,8 +5,52 @@ alias lla='ls -lha'
 alias vim='nvim'
 alias sg='ast-grep'
 
-alias code='codium'
-alias codetex='codium --profile=TeX'
+alias code='code'
 
 alias dotfiles='git --git-dir="$HOME/.dotfiles" --work-tree="$HOME"'
 alias mem='uvx ps_mem -p $(pgrep -d, -u $USER)'
+
+git-cloneme() {
+  git clone git@github.com:$(git config get user.name)/$1
+}
+
+bundle() {
+  local dir="${1:-.}"
+  local out="${2:-bundle.txt}"
+  local abs_out
+  abs_out="$(realpath -m -- "$out")"
+
+  find "$dir" -mindepth 1 \
+    \( -type d \( \
+      -name .git -o -name .hg -o -name .svn       \
+      -o -name '(node_modules|target|dist|build)' \
+      -o -name '(__pycache__|.venv|venv|env)'     \
+      -o -name '(.*cache|*cache|.hypothesis)'     \
+      -o -name '(.eggs|*.egg-info)'               \
+      -o -name '.ipynb_checkpoints'               \
+      -o -name '.(vscode|Trash-1000|local)'       \
+      -o -name '.(cargo|rustup)'                  \
+      -o -name '(coverage|htmlcov)'               \
+    \) -prune \) -o \
+    -type f \
+    ! -name '*.lock' ! -name '*-lock.json'            \
+    ! -name '*.(pyc|pyo|o|a|so|so.*|d|elf|bin|hex)'   \
+    ! -name '*.(map|log|tmp|swp)'                     \
+    ! -name '.(env|env.*|pem|key)'                    \
+    ! -name 'id_(rsa|ed25519)*'                       \
+    ! -name '*.(png|jpg|jpeg|gif|webp|ico|svg|pdf)'   \
+    ! -name '*.(zip|tar|xz|gz|7z)'                    \
+    ! -name '*.(mp3|mp4|mkv)' ! -name '*.(woff*|ttf)' \
+    ! -name '*.sqlite*' ! -name '*.db'                \
+    -print0 \
+  | sort -z \
+  | while IFS= read -r -d '' f; do
+      [[ "$(realpath -- "$f")" == "$abs_out" ]] && continue
+      grep -Iq . -- "$f" 2>/dev/null || continue   # skip binary and empty files
+      printf '\n======= %s =======\n' "${f#./}"
+      cat -- "$f"
+      printf '\n'
+    done > "$out"
+
+  echo "wrote $(grep -c '^======= ' "$out") files to $out ($(wc -c < "$out") bytes)"
+}

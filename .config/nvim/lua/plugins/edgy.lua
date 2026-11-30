@@ -21,10 +21,6 @@ return {
           size = { height = 0.45 },
         },
       }
-
-      opts.right = vim.tbl_filter(function(view)
-        return view.ft ~= "snacks_terminal"
-      end, opts.right or {})
     end,
   },
 }
