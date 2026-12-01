@@ -387,7 +387,7 @@ binds {
     Mod+Return hotkey-overlay-title="Open a Terminal" cooldown-ms=200 { spawn "foot"; }
     Mod+Space hotkey-overlay-title="Pick an app" { spawn-sh "noctalia msg panel-toggle launcher"; }
     //Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
-    Mod+X hotkey-overlay-title="Run file manager: thunar" repeat=false {spawn "thunar"; }
+    Mod+X hotkey-overlay-title="Run file manager: luciole" repeat=false {spawn "luciole"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.

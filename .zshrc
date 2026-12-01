@@ -51,8 +51,16 @@ zinit ice wait"0" lucid blockf
 zinit light zsh-users/zsh-completions
 
 # keybinds
-bindkey '^[[A' up-line-or-beginning-search
-bindkey '^[[B' down-line-or-beginning-search
+_up_accept_or_search() {
+  if [[ -n $POSTDISPLAY ]]; then
+    zle autosuggest-accept
+  else
+    zle up-line-or-beginning-search
+  fi
+}
+zle -N _up_accept_or_search
+bindkey '^[OA' _up_accept_or_search
+bindkey '^[OB' down-line-or-beginning-search
 
 # other
 setopt promptsubst
@@ -60,3 +68,4 @@ setopt promptsubst
 ### End of Zinit's installer chunk
 
 . "$HOME/.aliases"
+### End of Zinit's installer chunk

@@ -7,4 +7,5 @@ chooser_show_hidden = true
 chooser_sort_by = "name"
 chooser_sort_descending = false
 chooser_view_mode = "list"
+show_preview = false
 show_sidebar = true
